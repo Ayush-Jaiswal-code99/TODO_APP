@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Focus Environment</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- PREMIUM NAVBAR LAYOUT -->
+    <nav class="premium-nav">
+        <div class="nav-logo">NEXUS<span>DO</span></div>
+        <div class="nav-menu">
+            <a href="#" class="nav-link active" data-target="home-view">Home</a>
+            <a href="#" id="ListBtn" class="nav-link protected-route" data-target="app-view">Workspace</a>
+            <a href="#" class="nav-link protected-route" data-target="activity-view">Activity</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle Interface Mode">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="18.36" x2="5.64" y2="19.78"></line><line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line></svg>
+            </button>
+            <button id="authBtn" class="auth-action-btn">Login</button>
+        </div>
+    </nav>
+
+    <!-- CONTENT DISPLAY HOUSING -->
+    <main class="viewport-wrapper">
+        
+        <!-- SECTION A: PUBLIC LANDING HOME VIEW -->
+        <section id="home-view" class="view-panel active">
+            <div class="hero-block">
+                <span class="badge">Next Gen Task Management</span>
+                <h2>The ultra-premium layer for your daily execution focus.</h2>
+                <p>Welcome to NexusDo. A clean cloud-synced environment built to map productivity metrics cleanly across encrypted profiles.</p>
+                <div class="hero-interactive-cta">
+                    <button class="primary-cta" onclick="document.getElementById('authBtn').click()">Initialize Your Profile</button>
+                    <button class="primary-cta" onclick="document.getElementById('ListBtn').click()">Go to Workspace → </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION B: PREMIUM APPLICATION DASHBOARD WORKSPACE -->
+        <section id="app-view" class="view-panel">
+            <div class="app-container">
+                <header class="app-header">
+                    <h1>TODO LIST</h1>
+                    <p class="subtitle" id="welcomeUser">Please log in to track sync states</p>
+                </header>
+                
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="What is your next focus?">
+                    <button id="btn1">
+                        <span>Add Task</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                </div>
+
+                <ul class="task-list">
+                    <!-- Dynamic rendering target -->
+                </ul>
+
+                <div class="footer-control-panel">
+                    <span class="metrics-counter"><strong id="pendingCount">0</strong> items active</span>
+                    <button id="clearAllBtn" class="clear-all-action">Clear Workspace</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION C: ANALYTICS & ACTIVITY LOG TRACKER -->
+        <section id="activity-view" class="view-panel">
+            <div class="analytics-card">
+                <h3>Workspace Activity Logs</h3>
+                <p class="subtitle">Realtime metrics sync data visualization parameters</p>
+                <div class="stats-grid">
+                    <div class="stat-box"><span class="num" id="statTotal">0</span><span class="label">Total Generated</span></div>
+                    <div class="stat-box"><span class="num" id="statDone">0</span><span class="label">Completed tasks</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING AUTHENTICATION COMPONENT (LOGIN MODAL) -->
+    <div class="auth-modal-overlay" id="authModal">
+        <div class="auth-modal-card">
+            <div class="auth-modal-header">
+                <h3 id="modalTitle">Access Control Portal</h3>
+                <button class="close-modal-btn" onclick="toggleAuthModal()">×</button>
+            </div>
+            <form id="authForm">
+                <div class="form-control">
+                    <label>Profile Identifier</label>
+                    <input type="text" id="usernameInput" placeholder="Username (use 'demo' to test instantly)" required>
+                </div>
+                <div class="form-control">
+                    <label>Security Phase Crypt</label>
+                    <input type="password" id="passwordInput" placeholder="Password (use 'demo' to test instantly)" required>
+                </div>
+                <button type="submit" id="submitAuthFormBtn" class="modal-submit-action">Authenticate Session</button>
+            </form>
+            <p class="switch-auth-mode-text">Need an isolated workspace? <a href="#" id="toggleRegMode">Register here</a></p>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

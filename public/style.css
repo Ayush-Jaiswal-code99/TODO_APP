@@ -1,0 +1,212 @@
+:root {
+    /* DEFAULT DARK PROTOCOL ENVIRONMENT COLORS */
+    --bg-gradient: linear-gradient(135deg, #070a12 0%, #0f0d22 100%);
+    --nav-bg: rgba(15, 23, 42, 0.4);
+    --card-bg: rgba(20, 26, 43, 0.65);
+    --card-bg-hover: rgba(26, 32, 53, 0.75);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --card-border-hover: rgba(99, 102, 241, 0.25);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --danger-zone: rgba(239, 68, 68, 0.12);
+    --danger-text: #f87171;
+    --danger-hover: #ef4444;
+}
+
+[data-theme="light"] {
+    /* PREMIUM LIGHT ENGINE ALTERNATIVE */
+    --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    --nav-bg: rgba(255, 255, 255, 0.5);
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-bg-hover: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(15, 23, 42, 0.06);
+    --card-border-hover: rgba(99, 102, 241, 0.3);
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --danger-zone: rgba(239, 68, 68, 0.08);
+    --danger-text: #dc2626;
+    --danger-hover: #b91c1c;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    transition: background 0.5s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* PREMIUM LIGHT/DARK STABLE NAVIGATION BAR */
+.premium-nav {
+    position: fixed; top: 0; width: 100%; height: 72px;
+    background: var(--nav-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 40px; z-index: 100;
+}
+
+.nav-logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+.nav-logo span { color: var(--accent); }
+.nav-menu { display: flex; gap: 28px; }
+
+.nav-link {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all 0.2s ease;
+    padding: 6px 4px; border-bottom: 2px solid transparent;
+}
+.nav-link:hover, .nav-link.active { color: var(--text-primary); }
+.nav-link.active { border-color: var(--accent); }
+
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+
+.icon-btn {
+    background: none; border: none; color: var(--text-secondary);
+    cursor: pointer; padding: 8px; border-radius: 50%; transition: all 0.2s;
+}
+.icon-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+
+.auth-action-btn {
+    background: var(--text-primary); color: var(--bg-gradient);
+    color: #0f172a !important;
+    border: none; padding: 8px 18px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+[data-theme="light"] .auth-action-btn {
+    background: #0f172a; /* Light mode mein background dark slate ho jayega */
+    color: #ffffff !important; /* Aur text ekdam clear white dikhega */
+}
+.auth-action-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* MAIN CONTENT DISPLAY HOUSE ROUTER HOUSING */
+.viewport-wrapper {
+    margin-top: 110px; display: flex; justify-content: center; align-items: center;
+    padding: 20px; min-height: calc(100vh - 110px);
+}
+
+.view-panel { display: none; width: 100%; max-width: 640px; animation: routeFade 0.4s ease forwards; }
+.view-panel.active { display: block; }
+
+@keyframes routeFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* HERO LANDING BLOCK INTERFACE */
+.hero-block { text-align: center; padding: 40px 20px; }
+.badge {
+    background: var(--danger-zone); color: var(--accent);
+    padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 700;
+}
+.hero-block h2 { font-size: 42px; font-weight: 800; margin: 24px 0 16px; line-height: 1.2; letter-spacing: -1px; }
+.hero-block p { color: var(--text-secondary); font-size: 16px; max-width: 500px; margin: 0 auto 32px; line-height: 1.6; }
+.primary-cta {
+    margin-left: 20px;
+    background: var(--accent); color: white; border: none; padding: 14px 28px;
+    border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.primary-cta:hover { background: var(--accent-hover); box-shadow:0 0 10px rgba(160, 32, 240, 0.6),0 0 20px rgba(160, 32, 240, 0.4),0 0 40px rgba(160, 32, 240, 0.25),0 0 80px rgba(160, 32, 240, 0.15),inset 0 0 15px rgba(160, 32, 240, 0.2); }
+
+/* GLASSMORPHIC CONTAINER APP VIEWPORT */
+.app-container, .analytics-card {
+    background: var(--card-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border); border-radius: 24px; padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.app-container:hover, .analytics-card:hover {
+    background: var(--card-bg-hover); border-color: var(--card-border-hover);
+    transform: translateY(-4px); box-shadow:0 0 10px rgba(160, 32, 240, 0.6),0 0 20px rgba(160, 32, 240, 0.4),0 0 40px rgba(160, 32, 240, 0.25),0 0 80px rgba(160, 32, 240, 0.15),inset 0 0 15px rgba(160, 32, 240, 0.2);
+}
+
+.app-header { text-align: center; margin-bottom: 36px; }
+.app-header h1 { font-size: 36px; font-weight: 800; letter-spacing: 2px; }
+.subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+
+/* INPUT FORM ELEMENTS ROWS */
+.input-group { display: flex; gap: 14px; margin-bottom: 36px; }
+#taskInput {
+    flex: 1; background: rgba(0,0,0,0.15); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 16px 20px; color: var(--text-primary); font-size: 15px; outline: none;
+}
+#taskInput:focus { border-color: var(--accent); }
+#btn1 {
+    background: var(--accent); color: white; border: none; border-radius: 14px;
+    padding: 0 26px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+
+/* COMPREHENSIVE COMPLETED TASKS INTERFACE CHECKBOX SYSTEM */
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.task-list li {
+    background: rgba(255,255,255,0.01); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; animation: listArrival 0.3s ease forwards;
+}
+
+.task-left-wrapper { display: flex; align-items: center; gap: 16px; flex: 1; }
+
+/* ANIMATED CUSTOM CHECKBOX ENGINE */
+.custom-checkbox {
+    width: 22px; height: 22px; border: 2px solid var(--text-secondary);
+    border-radius: 6px; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; transition: all 0.25s ease; flex-shrink: 0;
+}
+.custom-checkbox::after {
+    content: ''; width: 6px; height: 11px;
+    border: solid white; border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) scale(0); transition: transform 0.2s ease; margin-bottom: 2px;
+}
+.task-list li.completed .custom-checkbox { background: var(--accent); border-color: var(--accent); }
+.task-list li.completed .custom-checkbox::after { transform: rotate(45deg) scale(1); }
+
+/* STRIKETHROUGH TEXT TRANSFORMATION LAYER */
+.task-text { font-size: 15px; font-weight: 500; line-height: 1.5; word-break: break-word; transition: all 0.25s ease; }
+.task-list li.completed .task-text { color: var(--text-secondary); text-decoration: line-through; opacity: 0.5; }
+
+.del {
+    background: var(--danger-zone); color: var(--danger-text); border: none;
+    border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.del:hover { background: var(--danger-hover); color: white; }
+
+/* LOWER CONTROL PANEL SYSTEMS */
+.footer-control-panel {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--card-border);
+}
+.metrics-counter { font-size: 13px; color: var(--text-secondary); }
+.clear-all-action {
+    background: none; border: none; color: var(--danger-text);
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+}
+.clear-all-action:hover { opacity: 0.8; text-decoration: underline; }
+
+/* STATS AREA */
+.stats-grid { display: flex; gap: 20px; margin-top: 24px; }
+.stat-box { background: rgba(0,0,0,0.1); flex: 1; padding: 20px; border-radius: 14px; text-align: center; border: 1px solid var(--card-border); }
+.stat-box .num { display: block; font-size: 32px; font-weight: 800; color: var(--accent); }
+.stat-box .label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; }
+
+/* AUTH CONFIGURATION FLOATING WINDOW LAYOUT */
+.auth-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    display: none; justify-content: center; align-items: center; z-index: 1000;
+}
+.auth-modal-overlay.active { display: flex; }
+.auth-modal-card { background: var(--card-bg); border: 1px solid var(--card-border); width: 100%; max-width: 400px; padding: 32px; border-radius: 20px; }
+.auth-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.close-modal-btn { background: none; border: none; color: var(--text-secondary); font-size: 24px; cursor: pointer; }
+.form-control { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+.form-control label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.form-control input { background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); padding: 12px; border-radius: 10px; color: var(--text-primary); outline: none; }
+.modal-submit-action { width: 100%; background: var(--accent); color: white; padding: 12px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; margin-top: 10px; }
+.switch-auth-mode-text { font-size: 12px; color: var(--text-secondary); text-align: center; margin-top: 16px; }
+.switch-auth-mode-text a { color: var(--accent); text-decoration: none; }
+
+@keyframes listArrival { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
